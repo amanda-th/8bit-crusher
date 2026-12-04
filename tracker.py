@@ -2,6 +2,9 @@ import numpy as np
 import sounddevice as sd
 
 sample_rate = 44100
+bpm = 120
+seminima = 60/bpm # 0.5 segundos
+colcheia = seminima/2
 
 frequencias = { #hz
     "a4": 440.0, # lá central
@@ -22,9 +25,9 @@ def gerar_nota(freq, duration):
     return wave * 0.1 # devolve o array já com o volume ajustado
 
 # fabricando os bloquinhos de áudio (
-som1 = gerar_nota(frequencias["a4"], 0.2)
-som2 = gerar_nota(frequencias["a3"], 0.4)
-som3 = gerar_nota(frequencias["c4"], 0.3)
+som1 = gerar_nota(frequencias["a4"], seminima)
+som2 = gerar_nota(frequencias["a3"], colcheia)
+som3 = gerar_nota(frequencias["c4"], seminima)
 
 # a mágica do numpy: costurando os arrays numa tripa só
 melodia = np.concatenate([som1, som2, som3])
