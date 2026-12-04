@@ -38,14 +38,6 @@ def gerar_nota(freq, duration):
     
     return wave * fade_out # devolve o array já com o volume ajustado
 
-# nossa timeline da música! cada linha é (nome_da_nota, tempo)
-partitura = [
-    ("a4", seminima),
-    ("a3", colcheia),
-    ("c4", seminima),
-    ("pausa", colcheia),
-    ("a4", seminima)
-]
 
 # os saltos matemáticos da escala maior de Lá
 escala_maior = [0, 2, 4, 5, 7, 9, 11, 12]
